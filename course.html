@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - รายละเอียดหลักสูตร</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: #f4f6f9; min-height: 100vh; margin: 0; padding: 40px 20px;
+            display: flex; justify-content: center; align-items: flex-start;
+        }
+        .course-container {
+            background: white; width: 100%; max-width: 800px; padding: 40px;
+            border-radius: 16px; box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+        }
+        .back-link {
+            color: #764ba2; font-weight: bold; text-decoration: none; display: inline-flex;
+            align-items: center; gap: 5px; margin-bottom: 25px; font-size: 15px; transition: color 0.2s;
+        }
+        .back-link:hover { color: #5a377e; text-decoration: underline; }
+        .main-title { font-size: 32px; color: #333; font-weight: bold; margin: 0 0 8px 0; }
+        .sub-title { font-size: 18px; color: #764ba2; font-weight: 600; margin-bottom: 30px; }
+        .divider { height: 2px; background: #e2e8f0; width: 100%; margin-bottom: 30px; }
+        
+        .year-card {
+            background: #f8fafc; border-left: 5px solid #764ba2; padding: 20px;
+            border-radius: 0 12px 12px 0; margin-bottom: 20px;
+        }
+        .year-name { font-size: 18px; font-weight: bold; color: #2d3748; margin-bottom: 12px; }
+        .subjects-list { font-size: 15px; color: #4a5568; line-height: 1.8; }
+        
+        .footer-note {
+            text-align: center; font-size: 13px; color: #a0aec0; margin-top: 40px; padding-top: 20px; border-top: 1px solid #edf2f7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="course-container">
+    <a href="index.html" class="back-link">🡨 กลับไปหน้ามหาลัยแนะนำ</a>
+    
+    <h1 id="uni-display" class="main-title">กำลังโหลดข้อมูล...</h1>
+    <div id="faculty-display" class="sub-title">โปรดรอสักครู่</div>
+    
+    <div class="divider"></div>
+    
+    <div id="curriculum-box"></div>
+
+    <div class="footer-note">ข้อมูลจำลองโครงสร้างหลักสูตรเพื่อการตัดสินใจเข้าศึกษาต่อในภาคใต้</div>
+</div>
+
+<script>
+    const courseDatabase = {
+        tech: {
+            faculty: "คณะเทคโนโลยีสารสนเทศ / วิทยาการคอมพิวเตอร์ / วิศวกรรมคอมพิวเตอร์ (ภาคใต้)",
+            curriculum: [
+                { year: "ชั้นปีที่ 1: พื้นฐานวิศวกรรมและซอฟต์แวร์", subjects: "• Computer Programming (Python / C++)<br>• Calculus & Digital Logic เบื้องต้น<br>• Introduction to Computer Systems" },
+                { year: "ชั้นปีที่ 2: โครงสร้างข้อมูลและสถาปัตยกรรม", subjects: "• Data Structures & Algorithms<br>• Object-Oriented Programming (Java / C#)<br>• Web & Mobile App Development<br>• Database Management Systems" },
+                { year: "ชั้นปีที่ 3-4: สายเฉพาะทางและการประยุกต์ใช้ขั้นสูง", subjects: "• Software Engineering & Cloud Computing<br>• Cyber Security & Network Operations<br>• Artificial Intelligence Concepts<br>• โปรเจกต์จบและสหกิจศึกษา (หมวดเลือกเสรี: Game Dev / AI / Data Sci)" }
+            ]
+        },
+        art: {
+            faculty: "คณะดิจิทัลมีเดีย / ศิลปกรรมศาสตร์ / คณะสถาปัตยกรรมและการออกแบบ (ภาคใต้)",
+            curriculum: [
+                { year: "ชั้นปีที่ 1: พื้นฐานศิลปะและการใช้เครื่องมือดิจิทัล", subjects: "• Drawing & Anatomy (วาดเส้นและสรีระมนุษย์)<br>• Digital Painting & Vector Art เบื้องต้น<br>• Color Theory and Composition" },
+                { year: "ชั้นปีที่ 2: การขึ้นโมเดลและตัดต่อสื่ออเนกประสงค์", subjects: "• 3D Modeling & Texturing (Blender / Maya)<br>• Computer Animation 2D/3D Production<br>• Game Design & Level Design Concepts<br>• Audio for Digital Media" },
+                { year: "ชั้นปีที่ 3-4: การผลิตงานสู่ระดับอุตสาหกรรมและพอร์ตโฟลิโอ", subjects: "• Visual Effects (VFX) & Advanced Compositing<br>• Game Engine Workshop (Unity / Unreal Engine)<br>• Digital Media Entrepreneurship (ธุรกิจสื่อสร้างสรรค์)<br>• นิทรรศการจัดแสดงธีสิสโปรเจกต์จบเชิงพาณิชย์" }
+            ]
+        },
+        biz: {
+            faculty: "คณะบริหารธุรกิจ / พาณิชยศาสตร์และการบัญชี / คณะการตลาดดิจิทัล (ภาคใต้)",
+            curriculum: [
+                { year: "ชั้นปีที่ 1: รากฐานทางเศรษฐกิจและการจัดการทั่วไป", subjects: "• Introduction to Business & Microeconomics<br>• Business Statistics (สถิติวิเคราะห์ตลาด)<br>• Principles of Management" },
+                { year: "ชั้นปีที่ 2: เสาหลักการบริหารทรัพยากรองค์กร", subjects: "• Principles of Marketing & Consumer Behavior<br>• Financial Accounting (บัญชีและการเงินธุรกิจ)<br>• Operations Management" },
+                { year: "ชั้นปีที่ 3-4: ยุทธศาสตร์ขั้นสูงและการบริหารความเสี่ยงโลก", subjects: "• Strategic Management (การบริหารเชิงกลยุทธ์)<br>• Digital Marketing & Big Data Analytics<br>• International Business Management<br>• Business Case Simulation (เจาะลึกเคสธุรกิจระดับโลก)" }
+            ]
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const uniName = urlParams.get('uni');
+    const category = urlParams.get('cat');
+
+    if (uniName && category && courseDatabase[category]) {
+        document.getElementById('uni-display').innerText = uniName;
+        document.getElementById('faculty-display').innerText = courseDatabase[category].faculty;
+        
+        const container = document.getElementById('curriculum-box');
+        container.innerHTML = '';
+        
+        courseDatabase[category].curriculum.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'year-card';
+            card.innerHTML = `
+                <div class="year-name">${item.year}</div>
+                <div class="subjects-list">${item.subjects}</div>
+            `;
+            container.appendChild(card);
+        });
+    } else {
+        document.getElementById('uni-display').innerText = "ไม่พบข้อมูลวิชาเรียน";
+        document.getElementById('curriculum-box').innerHTML = "<p style='color:red;'>กรุณากลับไปที่หน้าหลักก่อนครับ</p>";
+    }
+</script>
+</body>
+</html>

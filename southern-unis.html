@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหาวิทยาลัยและคณะทั้งหมดในภาคใต้ (แยกวิทยาเขต)</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; margin: 0; padding: 40px 20px;
+            display: flex; justify-content: center; align-items: flex-start;
+        }
+        .all-uni-container {
+            background: white; width: 100%; max-width: 850px; padding: 40px;
+            border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .back-btn {
+            color: #764ba2; font-weight: bold; text-decoration: none; display: inline-flex;
+            align-items: center; gap: 5px; margin-bottom: 25px; font-size: 15px;
+        }
+        .back-btn:hover { text-decoration: underline; }
+        .page-title { font-size: 32px; color: #2d3748; font-weight: 800; margin: 0 0 10px 0; }
+        .page-subtitle { color: #718096; font-size: 15px; margin-bottom: 35px; }
+        
+        .uni-block {
+            background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px;
+            padding: 25px; margin-bottom: 25px; transition: border-color 0.2s;
+        }
+        .uni-block:hover { border-color: #764ba2; }
+        .uni-header { font-size: 20px; font-weight: bold; color: #2d3748; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        
+        .campus-divider { font-size: 13px; font-weight: bold; color: #718096; background: #e2e8f0; padding: 4px 10px; border-radius: 4px; margin: 15px 0 8px 0; display: inline-block; }
+        .faculty-grid { display: flex; flex-direction: column; gap: 10px; }
+        .faculty-row {
+            background: white; border: 1px solid #edf2f7; border-radius: 8px; padding: 12px 18px;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s;
+        }
+        .faculty-row:hover { background: #f0f4ff; border-color: #667eea; transform: translateX(3px); }
+        .faculty-info { display: flex; flex-direction: column; }
+        .fac-name { font-weight: 600; color: #4a5568; font-size: 15px; }
+        .fac-tag { font-size: 12px; color: #764ba2; font-weight: bold; margin-top: 2px; }
+        .view-link { font-size: 13px; color: #667eea; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="all-uni-container">
+    <a href="index.html" class="back-btn">🡨 กลับไปหน้าหลักแบบทดสอบ</a>
+    
+    <h1 class="page-title">🌴 สถาบันและคณะทั้งหมดในภาคใต้ (แยกวิทยาเขต)</h1>
+    <div class="page-subtitle">เจาะลึกระบบรายชื่อมหาวิทยาลัยที่แบ่งโซนวิทยาเขตชัดเจนตามกลุ่มสาขาวิชาเรียน</div>
+
+    <div class="uni-block">
+        <div class="uni-header">🏫 มหาวิทยาลัยสงขลานครินทร์ (PSU)</div>
+        
+        <span class="campus-divider">📍 วิทยาเขตหาดใหญ่ (ศูนย์ใหญ่)</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตหาดใหญ่)', 'tech')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะวิศวกรรมศาสตร์ / คณะวิทยาศาสตร์ (สาขาคอมพิวเตอร์ & ซอฟต์แวร์)</span>
+                    <span class="fac-tag">สายเทคโนโลยี (IT & Engineering)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตหาดใหญ่)', 'biz')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะวิทยาการจัดการ (บริหารธุรกิจ / การตลาด / การบัญชี)</span>
+                    <span class="fac-tag">สายธุรกิจและการจัดการ (Business)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+
+        <span class="campus-divider">📍 วิทยาเขตภูเก็ต</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตภูเก็ต)', 'tech')">
+                <div class="faculty-info">
+                    <span class="fac-name">วิทยาลัยการคอมพิวเตอร์ (College of Computing - ดิจิทัลมีเดีย & ซอฟต์แวร์อินเตอร์)</span>
+                    <span class="fac-tag">สายเทคโนโลยี (IT & Engineering)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+
+        <span class="campus-divider">📍 วิทยาเขตปัตตานี / ตรัง</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตปัตตานี)', 'art')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะศิลปกรรมศาสตร์ (ปัตตานี) / คณะสถาปัตยกรรมศาสตร์ (ตรัง)</span>
+                    <span class="fac-tag">สายศิลปะและการออกแบบ (Media & Arts)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="uni-block">
+        <div class="uni-header">🏫 มหาวิทยาลัยวลัยลักษณ์ (WU)</div>
+        <span class="campus-divider">📍 ศูนย์จังหวัดนครศรีธรรมราช</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยวลัยลักษณ์ (WU - นครศรีธรรมราช)', 'tech')">
+                <div class="faculty-info">
+                    <span class="fac-name">สำนักวิสารสนเทศศาสตร์ (เทคโนโลยีสารสนเทศ / เกมและดิจิทัลคอนเทนต์)</span>
+                    <span class="fac-tag">สายเทคโนโลยี (IT & Engineering)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยวลัยลักษณ์ (WU - นครศรีธรรมราช)', 'biz')">
+                <div class="faculty-info">
+                    <span class="fac-name">สำนักวิชาการจัดการ (บริหารธุรกิจ / บัญชีและการตลาดล้ำสมัย)</span>
+                    <span class="fac-tag">สายธุรกิจและการจัดการ (Business)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="uni-block">
+        <div class="uni-header">🏫 มหาวิทยาลัยทักษิณ (TSU)</div>
+        
+        <span class="campus-divider">📍 วิทยาเขตพัทลุง</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยทักษิณ (TSU - วิทยาเขตพัทลุง)', 'tech')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล (วิทยาการคอมพิวเตอร์ / ไอที)</span>
+                    <span class="fac-tag">สายเทคโนโลยี (IT & Engineering)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+
+        <span class="campus-divider">📍 วิทยาเขตสงขลา</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยทักษิณ (TSU - วิทยาเขตสงขลา)', 'art')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะศิลปกรรมศาสตร์ (การออกแบบทัศนศิลป์ / สื่อและแอนิเมชัน)</span>
+                    <span class="fac-tag">สายศิลปะและการออกแบบ (Media & Arts)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="uni-block">
+        <div class="uni-header">🏫 กลุ่มสถาบันอุดมศึกษาภาคใต้เพิ่มเติม</div>
+        
+        <span class="campus-divider">📍 มรภ.สงขลา / มรภ.สุราษฎร์ธานี</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยราชภัฏสงขลา', 'art')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะศิลปกรรมศาสตร์ / สาขาวิชาออกแบบนิเทศศิลป์และครีเอทีฟ</span>
+                    <span class="fac-tag">สายศิลปะและการออกแบบ (Media & Arts)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยราชภัฏสุราษฎร์ธานี', 'biz')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะวิทยาการจัดการ (บริหารธุรกิจ / ตลาดดิจิทัล)</span>
+                    <span class="fac-tag">สายธุรกิจและการจัดการ (Business)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+
+        <span class="campus-divider">📍 ม.นราธิวาสราชนครินทร์ (PNU)</span>
+        <div class="faculty-grid">
+            <div class="faculty-row" onclick="goToCourse('มหาวิทยาลัยนราธิวาสราชนครินทร์', 'biz')">
+                <div class="faculty-info">
+                    <span class="fac-name">คณะวิทยาการจัดการ (พาณิชยศาสตร์และการบริหารจัดการองค์กร)</span>
+                    <span class="fac-tag">สายธุรกิจและการจัดการ (Business)</span>
+                </div>
+                <span class="view-link">ดูโครงสร้างวิชา ➔</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function goToCourse(uniName, catName) {
+        window.location.href = `course.html?uni=${encodeURIComponent(uniName)}&cat=${catName}`;
+    }
+</script>
+</body>
+</html>

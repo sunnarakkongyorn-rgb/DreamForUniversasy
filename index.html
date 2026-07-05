@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหาวิทยาลัยในฝัน - 30 Questions Quiz</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; padding: 20px;
+        }
+        .container {
+            background: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 100%; max-width: 750px;
+        }
+        .main-web-title { 
+            text-align: center; color: #764ba2; font-size: 42px; font-weight: 800; margin: 10px 0 5px 0; letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(118, 75, 162, 0.15);
+        }
+        .subtitle { text-align: center; color: #718096; margin-bottom: 40px; font-size: 15px; font-weight: 500; }
+        .section-title {
+            background: #f7fafc; padding: 10px 15px; border-left: 5px solid #764ba2; font-weight: bold; color: #4a5568; margin-top: 30px; margin-bottom: 20px;
+        }
+        .quiz-group { margin-bottom: 25px; border-bottom: 1px solid #edf2f7; padding-bottom: 20px; }
+        .question { font-weight: 600; color: #2d3748; margin-bottom: 14px; font-size: 16px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-label {
+            display: flex; align-items: center; padding: 12px 15px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 14px; color: #4a5568;
+        }
+        .option-label:hover { background: #edf2f7; border-color: #cbd5e0; }
+        .option-label input { margin-right: 12px; transform: scale(1.2); min-width: 18px; }
+        .btn-submit {
+            display: block; width: 100%; padding: 18px; background: #764ba2; color: white; border: none; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; transition: background 0.2s; margin-top: 40px; box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+        }
+        .btn-submit:hover { background: #5a377e; }
+        .result-box { display: none; text-align: center; animation: fadeIn 0.5s ease-in-out; }
+        .result-header { font-size: 18px; color: #4a5568; margin-bottom: 10px; }
+        .faculty-name { font-size: 28px; color: #764ba2; font-weight: bold; margin-bottom: 25px; line-height: 1.4; }
+        .uni-list { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-top: 15px; }
+        .uni-card {
+            background: #f7fafc; border: 2px solid #e2e8f0; padding: 16px; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center;
+        }
+        .uni-card:hover { background: #fff; border-color: #764ba2; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(118, 75, 162, 0.1); }
+        .uni-name { font-weight: bold; color: #2d3748; }
+        .click-hint { font-size: 12px; color: #764ba2; background: #eef2ff; padding: 4px 8px; border-radius: 4px; }
+        .btn-retry { background: #a0aec0; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.2s; }
+        .btn-retry:hover { background: #718096; }
+        .btn-all-uni { background: #319795; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; transition: background 0.2s; }
+        .btn-all-uni:hover { background: #234e52; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="quiz-form">
+        <h1 class="main-web-title">มหาวิทยาลัยในฝัน 🎓</h1>
+        <div class="subtitle">แบบทดสอบค้นหาคณะและสถาบันในภาคใต้ที่ใช่สำหรับคุณ</div>
+        <form id="form">
+            
+            <div class="section-title">พาร์ทที่ 1: ความชอบและงานอดิเรก (ข้อ 1 - 10)</div>
+            <div class="quiz-group"><div class="question">1. เวลาว่างคุณมักจะจมอยู่กับกิจกรรมใดมากที่สุด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="tech" required> ลองใช้แอปใหม่ๆ แกะระบบคอม เล่นเกม หรือศึกษาไอที</label>
+                <label class="option-label"><input type="radio" name="q1" value="art"> วาดรูป ถ่ายภาพ แต่งเพลง หรือเสพงานศิลปะดีไซน์</label>
+                <label class="option-label"><input type="radio" name="q1" value="biz"> ติดตามข่าวสารเศรษฐกิจ ไอเดียทำเงิน หรือเทรนด์การตลาด</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">2. ถ้าให้เลือกซื้อหนังสือสักเล่ม คุณจะหยิบหมวดหมู่ไหน?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="tech" required> คู่มือการเขียนโค้ด เทคโนโลยีเปลี่ยนโลก หรือ AI</label>
+                <label class="option-label"><input type="radio" name="q2" value="art"> สมุดภาพ นิยายภาพ การออกแบบสถาปัตยกรรม/แฟชั่น</label>
+                <label class="option-label"><input type="radio" name="q2" value="biz"> จิตวิทยาการนโน้มน้าวใจ บริหารธุรกิจ หรือวิธีลงทุน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">3. คอนเทนต์บน Social Media ที่คุณกดดูบ่อยที่สุดคือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="tech" required> รีวิว Gadget ล้ำๆ ไอเดียจัดโต๊ะคอม เทคนิคซอฟต์แวร์</label>
+                <label class="option-label"><input type="radio" name="q3" value="art"> ภาพถ่ายคุมโทนสวยๆ การตัดต่อวิดีโอเท่ๆ งานอาร์ตเวิร์ก</label>
+                <label class="option-label"><input type="radio" name="q3" value="biz"> ถอดรหัสความสำเร็จแบรนด์ดัง วิเคราะห์การตลาด หรือทริคเก็บเงิน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">4. ของขวัญวันเกิดที่คุณอยากได้มากที่สุดคือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="tech" required> อุปกรณ์ไอที คีย์บอร์ดกลไก หรือชิ้นส่วนคอมพิวเตอร์</label>
+                <label class="option-label"><input type="radio" name="q4" value="art"> เมาส์ปากกา กล้องฟิล์ม หรืออุปกรณ์ทำงานศิลปะแบรนด์ดีๆ</label>
+                <label class="option-label"><input type="radio" name="q4" value="biz"> คอร์สเรียนออนไลน์สัญชาติระดับโลก หรือหนังสือพัฒนาตัวเอง</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">5. นิทรรศการหรืองาน Event แบบไหนที่คุณยินดีซื้อตั๋วเข้าไปดู?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="tech" required> งานเปิดตัวนวัตกรรม บูธ Tech และการแข่งขันหุ่นยนต์</label>
+                <label class="option-label"><input type="radio" name="q5" value="art"> งานจัดแสดงศิลปะร่วมสมัย แกลเลอรีภาพถ่าย หรืองานดีไซน์</label>
+                <label class="option-label"><input type="radio" name="q5" value="biz"> งานสัมมนา Startup และทิศทางธุรกิจในอนาคต</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">6. ของสะสมที่คุณมีหรืออยากมีคืออะไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="tech" required> โมเดลฟิกเกอร์แนวไซไฟ, แผ่นเกม, สายเคเบิลล้ำๆ</label>
+                <label class="option-label"><input type="radio" name="q6" value="art"> โปสการ์ดภาพวาด, นิตยสารแฟชั่น/ดีไซน์, ฟอนต์สวยๆ</label>
+                <label class="option-label"><input type="radio" name="q6" value="biz"> บันทึกแผนงานประจำปี, สินค้า Limited ของแบรนด์โปรด</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">7. วิชาในโรงเรียนที่คุณเรียนแล้วรู้สึกไหลลื่นที่สุด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q7" value="tech" required> คอมพิวเตอร์/คณิตศาสตร์คำนวณ</label>
+                <label class="option-label"><input type="radio" name="q7" value="art"> ศิลปะ/การงานอาชีพสร้างสรรค์/ภาษา</label>
+                <label class="option-label"><input type="radio" name="q7" value="biz"> สังคมศึกษา/เศรษฐศาสตร์/คณิตศาสตร์สถิติ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">8. เว็บไซต์หรือแอปพลิเคชันที่คุณเปิดเช็กบ่อยที่สุดคือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="tech" required> GitHub, Reddit, เว็บบอร์ดไอที, ติดตาม Patch Update</label>
+                <label class="option-label"><input type="radio" name="q8" value="art"> Pinterest, Behance, Instagram, ติ๊กต๊อกสายครีเอทีฟ</label>
+                <label class="option-label"><input type="radio" name="q8" value="biz"> แอปหุ้น/คริปโต, ข่าวสารเศรษฐกิจ, กลุ่มแชร์ทริคธุรกิจ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">9. หากต้องจัดปาร์ตี้กับเพื่อน หน้าที่ที่คุณอยากทำคือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="tech" required> เซ็ตอัพระบบไฟ ลำโพง เพลย์ลิสต์เพลง หรือคุมมอนิเตอร์ในงาน</label>
+                <label class="option-label"><input type="radio" name="q9" value="art"> ออกแบบธีมงานตกแต่ง ถ่ายภาพเรฟและโพสต์ลงโซเชียล</label>
+                <label class="option-label"><input type="radio" name="q9" value="biz"> คุมงบประมาณสั่งอาหาร ติดต่อสถานที่ จัดตารางคิวงาน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">10. เกมแบบไหนที่คุณเล่นแล้วรู้สึกสนุกที่สุด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q10" value="tech" required> แนว Sandbox/Automation เช่น Minecraft หรือไขปริศนา</label>
+                <label class="option-label"><input type="radio" name="q10" value="art"> เกมที่มีกราฟิกอลังการ คอนเซปต์ศิลปะสวยงาม เนื้อเรื่องลึกซึ้ง</label>
+                <label class="option-label"><input type="radio" name="q10" value="biz"> แนวบริหารเมือง จัดการทรัพยากร วางแผนกลยุทธ์ (Simulations)</label>
+            </div></div>
+
+            <div class="section-title">พาร์ทที่ 2: สไตล์การคิดและการแก้ปัญหา (ข้อ 11 - 20)</div>
+            <div class="quiz-group"><div class="question">11. เมื่อเจออุปกรณ์เครื่องใช้ไฟฟ้าที่บ้านเสีย คุณจะทำอย่างไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q11" value="tech" required> เสิร์ชหาสาเหตุในเน็ต ลองแกะดูชิ้นส่วนข้างในเพื่อซ่อมเอง</label>
+                <label class="option-label"><input type="radio" name="q11" value="art"> สังเกตลักษณะภายนอก และคิดว่าโครงสร้างมันออกแบบมาไม่ดี</label>
+                <label class="option-label"><input type="radio" name="q11" value="biz"> ประเมินว่าส่งซ่อมกับซื้อใหม่แบบไหนคุ้มค่ากว่ากัน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">12. รูปแบบโครงสร้างความคิดของคุณเป็นอย่างไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q12" value="tech" required> เป็นตรรกะ เหตุผล ถ้ามี A ต้องเกิด B เสมอ (Logical)</label>
+                <label class="option-label"><input type="radio" name="q12" value="art"> เชื่อมโยงเป็นภาพ ความรู้สึก และจินตนาการนอกกรอบ (Creative)</label>
+                <label class="option-label"><input type="radio" name="q12" value="biz"> คิดเป็นโครงสร้างผลประโยชน์ การจัดการ และความเสี่ยง (Strategic)</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">13. เวลาที่ต้องอธิบายเรื่องยากๆ ให้คนอื่นฟัง คุณมักจะใช้วิธีไหน?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q13" value="tech" required> เรียงลำดับความสำคัญตามขั้นตอน 1 2 3 อย่างเป็นระบบ</label>
+                <label class="option-label"><input type="radio" name="q13" value="art"> เปรียบเปรยเป็นภาพ วาดรูปประกอบ หรือยกตัวอย่างให้เห็นภาพ</label>
+                <label class="option-label"><input type="radio" name="q13" value="biz"> สรุปเป็นประเด็นสำคัญ (Key Takeaways) เน้นประโยชน์ที่จะได้รับ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">14. ในการทำงานกลุ่ม หากเกิดความเห็นไม่ตรงกัน คุณมักแก้ปัญหาด้วยวิธีใด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q14" value="tech" required> เอาข้อมูล ตัวเลข หรือข้อเท็จจริงทางวิทยาศาสตร์มากางคุยกัน</label>
+                <label class="option-label"><input type="radio" name="q14" value="art"> ชวนคิดหาไอเดียทางเลือกใหม่ที่ทุกคนยอมรับและแฮปปี้</label>
+                <label class="option-label"><input type="radio" name="q14" value="biz"> เจรจาหาข้อตกลงที่วิน-วิน ประนีประนอมเพื่อให้งานเดินหน้าต่อได้</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">15. เวลาซื้อของชิ้นใหญ่ (เช่น โทรศัพท์มือถือ) คุณตัดสินใจจากอะไรมากที่สุด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q15" value="tech" required> สเปกภายใน ชิปเซ็ต ความจุ ความแรงของเครื่อง</label>
+                <label class="option-label"><input type="radio" name="q15" value="art"> ดีไซน์ ความสวยงาม สีสัน และภาพลักษณ์เมื่อเราถือใช้</label>
+                <label class="option-label"><input type="radio" name="q15" value="biz"> ความคุ้มค่า ราคา โปรโมชั่นลดราคา และมูลค่าขายต่อ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">16. ข้อดีที่เพื่อนๆ มักจะชื่นชมในตัวคุณคือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q16" value="tech" required> เป็นคนมีความรู้รอบตัว เก่งเรื่องเทคนิค แก้ไขระบบไอทีเก่ง</label>
+                <label class="option-label"><input type="radio" name="q16" value="art"> ไอเดียเจ๋ง ตกแต่งสไลด์สวย มีรสนิยมที่ดี</label>
+                <label class="option-label"><input type="radio" name="q16" value="biz"> พูดจาโน้มน้าวเก่ง นำเสนอดี จัดการปัญหารอบตัวได้เด็ดขาด</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">17. สิ่งที่ทำให้คุณหงุดหงิดเวลาใช้งานหน้าเว็บหรือแอปต่างๆ คือ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q17" value="tech" required> ระบบโหลดช้า ลิงก์เสีย หรือฟังก์ชันการทำงานมีบั๊กเยอะ</label>
+                <label class="option-label"><input type="radio" name="q17" value="art"> หน้าตาเชย เลือกใช้ฟอนต์สระลอย สีสันขัดตา ดูไม่สวย</label>
+                <label class="option-label"><input type="radio" name="q17" value="biz"> สมัครใช้งานยาก ขั้นตอนซับซ้อน หาปุ่มซื้อของไม่เจอ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">18. คุณมองความล้มเหลวหรือข้อผิดพลาดอย่างไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q18" value="tech" required> เป็นเหมือนการหา Bug ในระบบที่ต้องแก้ เพื่อพัฒนาให้เสถียรขึ้น</label>
+                <label class="option-label"><input type="radio" name="q18" value="art"> เป็นวัตถุดิบในการสร้างสรรค์ชิ้นงานที่แปลกใหม่ในครั้งต่อไป</label>
+                <label class="option-label"><input type="radio" name="q18" value="biz"> เป็นบทเรียนทางต้นทุนการบริหารจัดการที่ต้องนำมาปรับแผนลดความเสี่ยง</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">19. เมื่อต้องวางแผนไปเที่ยวต่างจังหวัด คุณจะจัดการอย่างไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q19" value="tech" required> ค้นหาพิกัด GPS ปักหมุดแผนที่ สแกนเส้นทางที่เร็วที่สุดอย่างละเอียด</label>
+                <label class="option-label"><input type="radio" name="q19" value="art"> เน้นหาคาเฟ่สวยๆ จุดถ่ายรูปเช็กอิน บรรยากาศโรแมนติก</label>
+                <label class="option-label"><input type="radio" name="q19" value="biz"> ทำตารางคุมค่าใช้จ่าย เปรียบเทียบราคาโรงแรม ดีลส่วนลดค่าตั๋ว</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">20. คุณรู้สึกพึงพอใจกับอะไรมากที่สุดเมื่อทำงานชิ้นหนึ่งสำเร็จ?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q20" value="tech" required> ระบบทำงานได้สมบูรณ์แบบ ไร้รอยต่อ ไม่มีจุดผิดพลาด</label>
+                <label class="option-label"><input type="radio" name="q20" value="art"> ผลงานออกมาสวยงาม มีเอกลักษณ์ ได้รับคำชมด้านความสร้างสรรค์</label>
+                <label class="option-label"><input type="radio" name="q20" value="biz"> ผลงานนั้นสร้างผลตอบแทน ยอดวิว หรือบรรลุเป้าหมายที่ตั้งไว้</label>
+            </div></div>
+
+            <div class="section-title">พาร์ทที่ 3: ภาพอนาคตและไลฟ์สไตล์การทำงาน (ข้อ 21 - 30)</div>
+            <div class="quiz-group"><div class="question">21. โตขึ้นไปคุณอยากเห็นตัวเองทำงานในสภาพแวดล้อมแบบไหน?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q21" value="tech" required> บริษัท Tech ล้ำๆ ทำงานหน้าคอมพิวเตอร์สเปกสูง อุปกรณ์พร้อม</label>
+                <label class="option-label"><input type="radio" name="q21" value="art"> สตูดิโอออกแบบเก๋ๆ หรือทำงานอิสระ (Freelance) ที่ไหนก็ได้บนโลก</label>
+                <label class="option-label"><input type="radio" name="q21" value="biz"> ออฟฟิศกลางเมืองใหญ่ นั่งห้องประชุมบริหาร เจรจากับพาร์ทเนอร์</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">22. คีย์เวิร์ดในอุดมคติสำหรับคำว่า "ความสำเร็จ" ของคุณคืออะไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q22" value="tech" required> ความเชี่ยวชาญขั้นสูง (Expertise) ในศาสตร์ที่ยากจะมีใครเลียนแบบ</label>
+                <label class="option-label"><input type="radio" name="q22" value="art"> การได้ปล่อยผลงานที่เป็นเอกลักษณ์ (Originality) ให้โลกจดจำ</label>
+                <label class="option-label"><input type="radio" name="q22" value="biz"> ความมั่งคั่ง ดวงเฮง และการเป็นผู้นำ (Leadership)</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">23. ถ้าต้องไปฝึกงานในองค์กรใหญ่ คุณจะเลือกแผนกใด?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q23" value="tech" required> Developer / System Engineer / Data Analyst</label>
+                <label class="option-label"><input type="radio" name="q23" value="art"> Creative Director / Graphic Designer / Content Creator</label>
+                <label class="option-label"><input type="radio" name="q23" value="biz"> Marketing / Business Development / Project Manager</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">24. คุณอยากพัฒนาทักษะ (Skill) ด้านไหนเพิ่มมากที่สุดในตอนนี้?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q24" value="tech" required> การเขียนโปรแกรมขั้นสูง ภาษาใหม่ๆ หรือการสร้าง AI Model</label>
+                <label class="option-label"><input type="radio" name="q24" value="art"> เทคนิคการใช้เครื่องมือดีไซน์ 3D, การคุมโทนภาพ แอนิเมชัน</label>
+                <label class="option-label"><input type="radio" name="q24" value="biz"> ศิลปะการเจรจาต่อรอง จิตวิทยาฝั่งลูกค้า ยุทธศาสตร์การตลาด</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">25. รูปแบบการจัดโต๊ะทำงานในฝันของคุณเป็นแบบไหน?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q25" value="tech" required> ต่อหน้าจอมอนิเตอร์ 2-3 จอ มีไฟ RGB คีย์บอร์ดตัดเสียงรบกวน</label>
+                <label class="option-label"><input type="radio" name="q25" value="art"> คุมโทนออร์แกนิก มินิมอล มีของตกแต่งอาร์ตๆ ภาพวาดแปะผนัง</label>
+                <label class="option-label"><input type="radio" name="q25" value="biz"> สะอาดเรียบร้อย ของน้อยชิ้น มีสมุดแพลนเนอร์ แท็บเล็ตทำงานดีๆ สักเครื่อง</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">26. ปัญหาระดับโลกแบบไหนที่คุณอยากมีส่วนร่วมในการแก้ไข?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q26" value="tech" required> การพัฒนาโครงสร้างพื้นฐานดิจิทัล ความปลอดภัยทางไซเบอร์ของข้อมูล</label>
+                <label class="option-label"><input type="radio" name="q26" value="art"> การสื่อสารเพื่อสร้างความตระหนักรู้ผ่านสื่อสร้างสรรค์และภาพยนตร์</label>
+                <label class="option-label"><input type="radio" name="q26" value="biz"> การขับเคลื่อนเศรษฐกิจชุมชน การกระจายรายได้ และธุรกิจยั่งยืน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">27. คุณจะรู้สึกมีพลังกระตือรือร้นที่สุดในวันจันทร์เมื่อต้องทำอะไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q27" value="tech" required> นั่งโฟกัสแก้ไขปัญหาเชิงเทคนิคยากๆ โดยไม่มีใครมารบกวน</label>
+                <label class="option-label"><input type="radio" name="q27" value="art"> ได้ขึ้นโครงร่างงานดีไซน์ชิ้นใหม่ แตกไอเดียภาพลักษณ์แบรนด์</label>
+                <label class="option-label"><input type="radio" name="q27" value="biz"> ได้เข้าประชุม Pitch งานกับลูกค้า นำเสนอไอเดียทำเงินใหม่ๆ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">28. หากคุณรวยมากๆ จนไม่ต้องทำงานหาเงินอีกแล้ว คุณจะยังทำอะไรอยู่?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q28" value="tech" required> สนับสนุนทุนวิจัย Tech สร้างซอฟต์แวร์แจกฟรีเพื่อสาธารณประโยชน์</label>
+                <label class="option-label"><input type="radio" name="q28" value="art"> เปิดสตูดิโอศิลปะส่วนตัว จัดนิทรรศการงานอาร์ตหรืองานสถาปัตย์</label>
+                <label class="option-label"><input type="radio" name="q28" value="biz"> ลงทุนในบริษัทของคนรุ่นใหม่ (Angel Investor) เป็นที่ปรึกษาธุรกิจ</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">29. บุคคลต้นแบบ (Idol) ที่คุณชื่นชอบมักเป็นคนสไตล์ไหน?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q29" value="tech" required> นักวิทยาศาสตร์ระดับโลก โปรแกรมเมอร์ผู้สร้างระบบพลิกอุตสาหกรรม</label>
+                <label class="option-label"><input type="radio" name="q29" value="art"> ศิลปินระดับโลก ผู้กำกับหนังรางวัล ดีไซเนอร์แถวหน้า</label>
+                <label class="option-label"><input type="radio" name="q29" value="biz"> นักบริหาร CEO บริษัทข้ามชาติ หรือผู้ก่อตั้งแบรนด์พันล้าน</label>
+            </div></div>
+            <div class="quiz-group"><div class="question">30. สุดท้ายนี้ คุณนิยามตนเองสั้นๆ ว่าเป็นคนอย่างไร?</div><div class="options">
+                <label class="option-label"><input type="radio" name="q30" value="tech" required> นักคิด นักวิเคราะห์ ค้นคว้าความจริงเงียบๆ</label>
+                <label class="option-label"><input type="radio" name="q30" value="art"> ครีเอทีฟ อาร์ตตัวแม่/ตัวพ่อ อ่อนไหวและสร้างสรรค์</label>
+                <label class="option-label"><input type="radio" name="q30" value="biz"> นักจัดการ นักต่อรอง ลุยงานเด็ดขาด มุ่งเป้าความสำเร็จ</label>
+            </div></div>
+
+            <button type="submit" class="btn-submit">วิเคราะห์ผลลัพธ์จาก 30 ข้อเลย! ✨</button>
+        </form>
+    </div>
+
+    <div id="result" class="result-box">
+        <div class="result-header">คณะที่เหมาะกับตัวตนของคุณที่สุดคือ</div>
+        <div id="faculty-result" class="faculty-name">-</div>
+        
+        <div class="result-header" style="margin-top: 20px; font-weight: bold;">🌴 มหาวิทยาลัยแนะนำในภาคใต้ (คลิกเพื่อดูหลักสูตร)</div>
+        <div id="uni-result" class="uni-list"></div>
+        
+        <div style="margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn-retry" onclick="resetQuiz()">ทำแบบทดสอบใหม่อีกครั้ง</button>
+            <a href="southern-unis.html" class="btn-all-uni">🌴 ดูมหาวิทยาลัยภาคใต้ทั้งหมด</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const categoryMapping = {
+        tech: "IT, Computer Science & Engineering",
+        art: "Digital Media, Arts & Architecture",
+        biz: "Business Administration & Marketing"
+    };
+
+    // 🌴 คลังข้อมูลระบุวิทยาเขตชัดเจนตามกลุ่มสายงาน
+    const unisData = {
+        tech: [
+            "มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตหาดใหญ่)",
+            "มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตภูเก็ต)",
+            "มหาวิทยาลัยวลัยลักษณ์ (WU - นครศรีธรรมราช)",
+            "มหาวิทยาลัยทักษิณ (TSU - วิทยาเขตพัทลุง)"
+        ],
+        art: [
+            "มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตปัตตานี)",
+            "มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตตรัง)",
+            "มหาวิทยาลัยทักษิณ (TSU - วิทยาเขตสงขลา)",
+            "มหาวิทยาลัยราชภัฏสงขลา (SKRU - วิทยาเขตหลัก)"
+        ],
+        biz: [
+            "มหาวิทยาลัยสงขลานครินทร์ (PSU - วิทยาเขตหาดใหญ่)",
+            "มหาวิทยาลัยวลัยลักษณ์ (WU - นครศรีธรรมราช)",
+            "มหาวิทยาลัยนราธิวาสราชนครินทร์ (PNU - นราธิวาส)",
+            "มหาวิทยาลัยราชภัฏสุราษฎร์ธานี (SRU - สุราษฎร์ธานี)"
+        ]
+    };
+
+    if (sessionStorage.getItem('quizResultCategory')) {
+        showResults(sessionStorage.getItem('quizResultCategory'));
+    }
+
+    document.getElementById('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const scores = { tech: 0, art: 0, biz: 0 };
+        for (let i = 1; i <= 30; i++) {
+            const checkedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+            if (checkedRadio) scores[checkedRadio.value]++;
+        }
+
+        let maxKey = 'tech';
+        let maxScore = -1;
+        for (const key in scores) {
+            if (scores[key] > maxScore) {
+                maxScore = scores[key];
+                maxKey = key;
+            }
+        }
+
+        sessionStorage.setItem('quizResultCategory', maxKey);
+        showResults(maxKey);
+    });
+
+    function showResults(category) {
+        document.getElementById('faculty-result').innerText = categoryMapping[category];
+        const uniContainer = document.getElementById('uni-result');
+        uniContainer.innerHTML = ''; 
+        
+        unisData[category].forEach(uniName => {
+            const card = document.createElement('div');
+            card.className = 'uni-card';
+            card.innerHTML = `
+                <span class="uni-name">🏫 ${uniName}</span>
+                <span class="click-hint">เปิดดูหลักสูตรเต็มหน้าใหม่ ➔</span>
+            `;
+            card.addEventListener('click', () => {
+                window.location.href = `course.html?uni=${encodeURIComponent(uniName)}&cat=${category}`;
+            });
+            uniContainer.appendChild(card);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+    }
+
+    function resetQuiz() {
+        sessionStorage.clear();
+        document.getElementById('form').reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('quiz-form').style.display = 'block';
+        document.getElementById('result').style.display = 'none';
+    }
+</script>
+</body>
+</html>
